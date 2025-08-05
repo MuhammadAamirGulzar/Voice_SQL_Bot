@@ -1,6 +1,7 @@
 # 🎤 VoxAI - Voice-to-SQL Query Generation Platform
 
-https://drive.google.com/file/d/1g-uqa4oj_hpdntiRZzPyT72iSyJUbxin/view?usp=sharing
+
+https://github.com/user-attachments/assets/2ec1583a-333b-49e0-aa37-94fb81de5cf5
 
 VoxAI is a comprehensive AI-powered platform that converts voice commands into SQL queries, featuring a modern web interface, intelligent conversational AI, and multiple specialized microservices.
 
