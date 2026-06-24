@@ -1,297 +1,124 @@
-# 🎤 VoxAI - Voice-to-SQL Query Generation Platform
+# VoxAI Data Copilot
 
+VoxAI Data Copilot is a multi-service AI platform that converts natural voice or text input into production-ready SQL workflows. It combines speech recognition, LLM-assisted SQL generation, conversational guidance, and a modern web application for end-to-end data operations.
 
-https://github.com/user-attachments/assets/2ec1583a-333b-49e0-aa37-94fb81de5cf5
+## Product Highlights
 
-VoxAI is a comprehensive AI-powered platform that converts voice commands into SQL queries, featuring a modern web interface, intelligent conversational AI, and multiple specialized microservices.
+- Voice-to-query workflow powered by Whisper-based transcription.
+- Natural-language SQL generation with schema-aware processing.
+- Conversational assistant for database exploration and follow-up prompts.
+- Secure user authentication and profile management.
+- Modular architecture with independent AI microservices.
+- Real-time UI with integrated query and response streams.
 
-## 🌟 Features
+## Architecture
 
-- **🎙️ Voice-to-Text**: Convert spoken commands to text using OpenAI Whisper
-- **🤖 Text-to-SQL**: Transform natural language into executable SQL queries
-- **💬 Conversational AI**: Intelligent chat capabilities using local LLM models
-- **📝 Text-to-Title**: Generate meaningful titles from text content
-- **🔐 User Authentication**: Secure user management with Firebase
-- **🗄️ Database Integration**: Support for multiple database connections
-- **📱 Modern UI**: Responsive React/Next.js frontend with beautiful animations
-- **🔄 Real-time Processing**: Live voice recording and instant query generation
-
-## 🏗️ Architecture
-
-VoxAI consists of 6 main services:
-
-```
-VoxAI Platform
-├── 🖥️  Frontend (Next.js/React)
-├── 🔧 Backend (Node.js/Express)
-├── 🤖 Conversational AI (Python/Flask + Ollama)
-├── 🔤 Text-to-SQL (Python/Flask + Transformers)
-├── 📝 Text-to-Title (Python/Flask + Transformers)
-└── 🎙️ Whisper API (Python/Flask + OpenAI Whisper)
+```text
+VoxAI Data Copilot
+|- frontend            (Next.js + React)
+|- backend             (Node.js + Express)
+|- conversational-ai   (Flask + Ollama)
+|- Text-to-Sql         (Flask + Transformers)
+|- text-to-title       (Flask + Transformers)
+`- whisper-api         (Flask + OpenAI Whisper)
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js** 18+ and npm
-- **Python** 3.8+ and pip
-- **Git**
-- **8GB+ RAM** (for AI models)
-- **10GB+ free disk space**
+- Node.js 18+
+- Python 3.8+
+- Git
+- Ollama
+- 8 GB RAM minimum (16 GB recommended)
 
-### 1. Clone the Repository
+### 1. Clone
 
 ```bash
-git clone 
-cd 
+git clone https://github.com/MuhammadAamirGulzar/Voice_SQL_Bot.git
+cd Voice_SQL_Bot
 ```
 
-### 2. Setup Environment Variables
+### 2. Configure Backend Environment
 
-Create `.env` files in the `backend/` directory:
+Create backend/.env:
 
-```bash
-# backend/.env
+```env
 URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret_key
 FIREBASE_PROJECT_ID=your_firebase_project_id
+PORT=3001
 ```
 
-### 4. Setup AI Services
+### 3. Start Ollama and Required Models
 
-#### Install Ollama (for Conversational AI)
 ```bash
-# macOS
-brew install ollama
-# or
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Start Ollama
-ollama serve &
-
-# Install AI models
+ollama serve
 ollama pull llama3.2:1b
 ollama pull phi3:mini
 ```
 
-#### Download AI Models
+### 4. Start Platform Services
 
-The Text-to-SQL and Text-to-Title services require pre-trained models. These will be downloaded automatically on first run or you can download them manually.
-
-### 5. Start All Services
-
-Open terminal windows and run:
+Use the helper scripts:
 
 ```bash
-# Terminal 1: Ollama (if not already running)
-ollama serve
-
-# Terminal 2: Backend API
-cd backend
-npm start
-
-# Terminal 3: Frontend
-cd frontend
-npm run dev
-
-# Terminal 4: Conversational AI
-cd conversational-ai
-python app.py
-
-# Terminal 5: Text-to-SQL Service
-cd Text-to-Sql
-python app.py
-
-# Terminal 6: Whisper API
-cd whisper-api
-python app.py
-
-# Terminal 7: Text-to-Title Service
-cd text-to-title
-python app.py
+./start-all-services.sh
 ```
 
-### 6. Access the Application
+Or run services manually from each folder.
 
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:3001
-- **Conversational AI**: http://localhost:5004
-- **Text-to-SQL**: http://localhost:5000
-- **Whisper API**: http://localhost:5001
-- **Text-to-Title**: http://localhost:5002
+### 5. Open the Platform
 
-## 🛠️ Development Setup
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:3001
+- Conversational AI: http://localhost:5004
+- Text-to-SQL: http://localhost:5000
+- Whisper API: http://localhost:5001
+- Text-to-Title: http://localhost:5002
 
-### Setting up Development Environment
+## Configuration
 
-1. **Install development tools**:
-   ```bash
-   # Install nodemon for backend development
-   cd backend
-   npm install -g nodemon
-   
-   # Install development dependencies
-   npm install --save-dev
-   ```
+### Backend
 
-2. **Run in development mode**:
-   ```bash
-   # Backend with hot reload
-   cd backend
-   npm run dev
-   
-   # Frontend with hot reload
-   cd frontend
-   npm run dev
-   ```
+Key configuration values live in backend/.env.
 
-### Database Setup
+### Conversational AI
 
-1. **MongoDB**: Set up MongoDB Atlas or local MongoDB instance
-2. **Firebase**: Configure Firebase project for authentication
-3. **SQL Databases**: Configure connections for SQL query testing
+Update conversational-ai/app.py to adjust model strategy:
 
-## 🔧 Configuration
-
-### Backend Configuration
-Edit `backend/.env`:
-```env
-URI=mongodb://localhost:27017/voxai
-JWT_SECRET=your-super-secret-jwt-key
-PORT=3001
-FIREBASE_PROJECT_ID=your-firebase-project
-```
-
-### AI Services Configuration
-
-#### Conversational AI
-Edit `conversational-ai/app.py`:
 ```python
 DEFAULT_MODEL = "llama3.2:1b"
 FALLBACK_MODEL = "phi3:mini"
 OLLAMA_BASE_URL = "http://localhost:11434"
 ```
 
-#### Text-to-SQL
-The service automatically handles schema validation and relationship detection.
+### Whisper API
 
-#### Whisper API
-Configure audio processing settings in `whisper-api/app.py`:
+Set transcription model in whisper-api/app.py:
+
 ```python
-model = whisper.load_model("medium")  # Options: tiny, base, small, medium, large
+model = whisper.load_model("medium")
 ```
 
-## 📊 System Requirements
+## Deployment Notes
 
-### Minimum Requirements
-- **RAM**: 8GB
-- **Storage**: 10GB free space
-- **CPU**: 4 cores
-- **OS**: macOS 10.15+, Ubuntu 18.04+, Windows 10+
+- Frontend can be built with npm run build in frontend.
+- Node and Python services should be managed with process supervisors in production.
+- Ensure all secrets are injected via environment variables.
 
-### Recommended Requirements
-- **RAM**: 16GB+
-- **Storage**: 20GB+ free space
-- **CPU**: 8 cores
-- **GPU**: Optional (for faster AI inference)
-- **OS**: macOS 12+, Ubuntu 20.04+, Windows 11
+## Security
 
+- Token-based authentication and protected routes.
+- Input validation on API boundaries.
+- Local-first AI processing for privacy-sensitive workloads.
 
-## 🚀 Deployment
+## License
 
-### Production Deployment
+This repository uses the PolyForm Noncommercial License 1.0.0. Commercial use is not permitted.
 
-1. **Environment Setup**:
-   ```bash
-   # Set production environment variables
-   export NODE_ENV=production
-   export FLASK_ENV=production
-   ```
+## Maintainer
 
-2. **Build Applications**:
-   ```bash
-   # Build frontend
-   cd frontend
-   npm run build
-   
-   # Start production services
-   npm start
-   ```
-
-3. **Process Management**:
-   ```bash
-   # Using PM2 for Node.js services
-   npm install -g pm2
-   pm2 start ecosystem.config.js
-   
-   # Using supervisord for Python services
-   sudo apt install supervisor
-   ```
-
-### Docker Deployment
-
-```bash
-# Build and run with Docker Compose
-docker-compose up -d
-```
-
-## 🔒 Security
-
-- **Authentication**: JWT-based authentication with Firebase
-- **Data Privacy**: All AI processing happens locally
-- **Input Validation**: Comprehensive input sanitization
-- **Rate Limiting**: API rate limiting implemented
-- **CORS**: Properly configured CORS policies
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Ollama not starting**:
-   ```bash
-   # Check if port is in use
-   lsof -i :11434
-   # Restart Ollama
-   pkill ollama && ollama serve
-   ```
-
-2. **Python dependency issues**:
-   ```bash
-   # Create virtual environment
-   python -m venv venv
-   source venv/bin/activate  # Linux/Mac
-   # or
-   venv\Scripts\activate  # Windows
-   pip install -r requirements.txt
-   ```
-
-3. **Node.js module issues**:
-   ```bash
-   # Clear npm cache
-   npm cache clean --force
-   # Delete node_modules and reinstall
-   rm -rf node_modules package-lock.json
-   npm install
-   ```
-
-4. **AI model loading issues**:
-   ```bash
-   # Check available models
-   ollama list
-   # Re-download model
-   ollama pull llama3.2:1b
-   ```
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
-## 🎉 Acknowledgments
-
-- **OpenAI Whisper** for speech recognition
-- **Ollama** for local AI model serving
-- **Hugging Face Transformers** for NLP models
-- **Next.js** and **React** for the frontend framework
-- **Firebase** for authentication services
+- muhammadaamirgulzar
 

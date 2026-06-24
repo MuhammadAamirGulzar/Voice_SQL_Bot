@@ -1,154 +1,77 @@
-# 🚀 VoxAI Quick Start Guide
+# VoxAI Data Copilot Quick Start
 
-Get VoxAI up and running in 5 minutes!
+This guide helps you launch all platform services quickly for local development.
 
-## 📋 Prerequisites Check
+## Prerequisites
 
-Run this to check if you have everything needed:
+- Node.js 18+
+- Python 3.8+
+- Ollama
+- Git
+
+## 1. Clone and Enter the Repository
+
 ```bash
-./check-status.sh
+git clone https://github.com/MuhammadAamirGulzar/Voice_SQL_Bot.git
+cd Voice_SQL_Bot
 ```
 
-## ⚡ One-Command Setup
+## 2. Configure Environment Variables
+
+Create backend/.env and set required values:
+
+```env
+URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+FIREBASE_PROJECT_ID=your_firebase_project_id
+PORT=3001
+```
+
+## 3. Start Ollama and Pull Models
 
 ```bash
-# Clone the repository
-git clone https://github.com/mortiestmorty1/FYP-VOXAi.git
-cd FYP-VOXAi
+ollama serve
+ollama pull llama3.2:1b
+ollama pull phi3:mini
+```
 
-# Start everything at once
+## 4. Start All Services
+
+```bash
 ./start-all-services.sh
 ```
 
-That's it! 🎉
+## 5. Access Endpoints
 
-## 🌐 Access Your Application
+- Main App: http://localhost:3000
+- Backend API: http://localhost:3001
+- Conversational AI: http://localhost:5004
+- Text-to-SQL: http://localhost:5000
+- Whisper API: http://localhost:5001
+- Text-to-Title: http://localhost:5002
 
-After running the start script, wait 30-60 seconds then visit:
-- **Main App**: http://localhost:3000
-- **Backend API**: http://localhost:3001
-
-## 🛑 Stop Everything
+## Stop Services
 
 ```bash
 ./stop-all-services.sh
 ```
 
-## 🔧 Manual Setup (If Needed)
+## Health Check
 
-### 1. Install Prerequisites
 ```bash
-# Install Node.js (https://nodejs.org)
-# Install Python 3.8+ (https://python.org)
-# Install Ollama
-brew install ollama  # macOS
-# or
-curl -fsSL https://ollama.com/install.sh | sh  # Linux
-```
-
-### 2. Setup Environment
-```bash
-# Backend environment (create backend/.env)
-cd backend
-cp .env.example .env  # Edit with your values
-cd ..
-```
-
-### 3. Install Dependencies
-```bash
-# Backend
-cd backend && npm install && cd ..
-
-# Frontend  
-cd frontend && npm install && cd ..
-
-# Python services
-cd conversational-ai && pip install -r requirements.txt && cd ..
-cd Text-to-Sql && pip install -r requirements.txt && cd ..
-cd whisper-api && pip install -r requirements.txt && cd ..
-cd text-to-title && pip install -r requirements.txt && cd ..
-```
-
-### 4. Setup AI Models
-```bash
-# Start Ollama
-ollama serve &
-
-# Download models
-ollama pull llama3.2:1b
-ollama pull phi3:mini
-```
-
-### 5. Start Services Manually
-```bash
-# Terminal 1: Backend
-cd backend && npm start
-
-# Terminal 2: Frontend
-cd frontend && npm run dev
-
-# Terminal 3: Conversational AI
-cd conversational-ai && python app.py
-
-# Terminal 4: Text-to-SQL
-cd Text-to-Sql && python app.py
-
-# Terminal 5: Whisper API
-cd whisper-api && python app.py
-
-# Terminal 6: Text-to-Title
-cd text-to-title && python app.py
-```
-
-## 🆘 Troubleshooting
-
-### Services won't start?
-```bash
-# Check what's using your ports
 ./check-status.sh
-
-# Kill conflicting processes
-./stop-all-services.sh
-
-# Try again
-./start-all-services.sh
 ```
 
-### AI models not working?
-```bash
-# Check Ollama
-ollama list
-ollama pull llama3.2:1b
-ollama pull phi3:mini
-```
+## Service Map
 
-### Dependencies missing?
-```bash
-# Node.js issues
-cd backend && npm install
-cd frontend && npm install
+- frontend (3000): Web application
+- backend (3001): API and authentication
+- conversational-ai (5004): Chat assistant
+- Text-to-Sql (5000): SQL generation service
+- whisper-api (5001): Speech-to-text service
+- text-to-title (5002): Title generation service
+- Ollama (11434): Local LLM runtime
 
-# Python issues  
-pip3 install -r conversational-ai/requirements.txt
-pip3 install -r Text-to-Sql/requirements.txt
-pip3 install -r whisper-api/requirements.txt
-pip3 install -r text-to-title/requirements.txt
-```
+## Maintainer
 
-## 🎯 What Each Service Does
-
-- **Frontend** (port 3000): Web interface
-- **Backend** (port 3001): API server & user management
-- **Conversational AI** (port 5004): Chat with AI
-- **Text-to-SQL** (port 5000): Convert text to SQL queries
-- **Whisper API** (port 5001): Voice to text conversion
-- **Text-to-Title** (port 5002): Generate titles from text
-- **Ollama** (port 11434): Local AI model server
-
-## 📖 Need More Help? 
-
-Check the main [README.md](README.md) for detailed documentation.
-
----
-
-**Made with ❤️ by the VoxAI Team** 
+muhammadaamirgulzar
