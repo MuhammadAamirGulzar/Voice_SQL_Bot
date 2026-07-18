@@ -116,7 +116,7 @@ model = whisper.load_model("medium")
 
 ## License
 
-This repository uses the PolyForm Noncommercial License 1.0.0. Commercial use is not permitted.
+MIT — see [LICENSE](LICENSE).
 
 ## Maintainer
 
